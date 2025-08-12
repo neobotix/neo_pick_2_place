@@ -1,0 +1,119 @@
+# This file defines objects to be picked and placed, along with their tasks.
+#
+# Task parameters:
+#   - object: reference to object ID defined above
+#   - grasp_orientation: vertical, horizontal, or both
+#   - place_pose: target position and orientation for placement
+
+objects:
+  # Cylindrical can objects
+  can_1:
+    type: cylinder
+    dimensions:
+      height: 0.145
+      radius: 0.03
+    pose:
+      x: 0.6
+      y: 0.3
+      z: 0.7725
+      qw: 1.0
+      qx: 0.0
+      qy: 0.0
+      qz: 0.0
+
+  can_2:
+    type: cylinder
+    dimensions:
+      height: 0.145
+      radius: 0.03
+    pose:
+      x: 0.6
+      y: 0.1
+      z: 0.7725
+      qw: 1.0
+      qx: 0.0
+      qy: 0.0
+      qz: 0.0
+
+  can_3:
+    type: cylinder
+    dimensions:
+      height: 0.145
+      radius: 0.03
+    pose:
+      x: 0.6
+      y: -0.1
+      z: 0.7725
+      qw: 1.0
+      qx: 0.0
+      qy: 0.0
+      qz: 0.0
+
+  can_4:
+    type: cylinder
+    dimensions:
+      height: 0.145
+      radius: 0.03
+    pose:
+      x: 0.6
+      y: -0.30
+      z: 0.7725
+      qw: 1.0
+      qx: 0.0
+      qy: 0.0
+      qz: 0.0
+
+# Pick and place tasks
+# Shelf positions: x: 0.85-1.15, y: -0.50-0.50, z: 0.82 (bottom) or 1.27 (top)
+# Based on shelf primitives defined in planning_scene.yaml and Gazebo simulation
+tasks:
+  # Top shelf placements
+  - object: can_1
+    gz_link_name: body
+    grasp_orientation: vertical
+    place_pose:
+      x: 1.1
+      y: 0.30
+      z: 1.27
+      qw: 1.0
+      qx: 0.0
+      qy: 0.0
+      qz: 0.0
+
+  - object: can_2
+    gz_link_name: body
+    grasp_orientation: vertical
+    place_pose:
+      x: 1.1
+      y: 0.10
+      z: 1.27
+      qw: 1.0
+      qx: 0.0
+      qy: 0.0
+      qz: 0.0
+
+  # Bottom shelf placements
+  - object: can_3
+    gz_link_name: body
+    grasp_orientation: vertical
+    place_pose:
+      x: 1.1
+      y: -0.10
+      z: 1.27
+      qw: 1.0
+      qx: 0.0
+      qy: 0.0
+      qz: 0.0
+
+  - object: can_4
+    gz_link_name: body
+    grasp_orientation: vertical
+    place_pose:
+      x: 1.1
+      y: -0.30
+      z: 1.27
+      qw: 1.0
+      qx: 0.0
+      qy: 0.0
+      qz: 0.0
+  # Additional tasks can be added here as needed
