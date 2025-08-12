@@ -1,4 +1,10 @@
 # MoveIt Task Constructor (MTC) Evaluation for Pick & Place
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/9365a546-2f56-46b7-a75e-6b4a7664f83e" 
+       alt="Final Pick and Place" width="80%">
+  <br>
+  <em>Final Pick and Place</em>
+</p>
 
 ## Abstract
 
@@ -22,7 +28,7 @@ Each stage shares data via an `InterfaceStage` object. Compared to monolithic st
 
 Within MoveIt, there are extensions like `MoveIt Deep Grasps`, which integrate algorithms such as `Dex-Net` and `GPD – Grasp Pose Detection`. Both approaches rely on neural networks, requiring powerful GPU hardware and adding computational complexity. ([tutorial link](https://moveit.picknik.ai/main/doc/concepts/moveit_task_constructor/moveit_task_constructor.html)) 
 
-`cuTAMP` ([GITHUB](https://cutamp.github.io/)) ([arXiv](https://arxiv.org/pdf/2411.11833)) is an interesting and impressive approach that doesn't rely on modern learning-based algorithms, but rather leverages `GPU` infrastructure for parallel processing. They propose a two-tiered (bilevel) planning which includes:
+`cuTAMP` ([Website](https://cutamp.github.io/)) ([arXiv](https://arxiv.org/pdf/2411.11833)) is an interesting and impressive approach that doesn't rely on modern learning-based algorithms, but rather leverages `GPU` infrastructure for parallel processing. They propose a two-tiered (bilevel) planning which includes:
 - High-level task planner - `skeletons` (similar to MTC stages)  
 - Low-Level Optimizer
   
@@ -64,30 +70,51 @@ I have built a pick-and-place pipeline using MTC for cylindrical or box-shaped o
 
 I initially started with the GZ detachable joint plugins and tested it on simple cubes in `gz sim`. I extended the existing dynamic detachable joint plugin in Gazebo Sim, which was previously limited. I added the ability to define an end-effector link and attach any model in the world to it based on a proximity value, and detach it using a simple ROS 2 service at runtime without modifying the SDF. The issue is discussed here: https://github.com/gazebosim/gz-sim/issues/2362
 
-![Initial testing with simple cubes in Gazebo Sim](placeholder_image_1.png)
-*Initial testing of detachable joint plugin with simple cubes*
+<table>
+<tr>
+<td><img src="https://github.com/user-attachments/assets/6c324716-7cf4-411a-8c8d-54b05b964240" alt="GZ Plugin" width="100%"></td>
+<td><img src="https://github.com/user-attachments/assets/5b810ba0-9ba4-4e0f-b5ac-2a8e07b7417e" alt="GZ Plugin" width="100%"></td>
+</tr>
+<tr>
+<td colspan="2" align="center"><em>Initial testing of detachable joint plugin with simple cubes</em></td>
+</tr>
+</table>
+
 
 ### Initial MoveIt Implementation
 
 Then I moved on to implementing the MoveIt pick and place node all into a single file initially with a simple setup of placing two cylindrical cans into a bin. The vertical pick and place was tested and worked successfully but the offsets were not tuned and orientation still not intuitive. So I had to clean up and move on to a different scenario which gave freedom to test both horizontal and vertical pick and place.
-![neo_waypoint_follower](https://github.com/user-attachments/assets/02c27bda-f1bc-4ca3-ad10-00a70c7917a8)
 
-![Early pick and place testing with two cylindrical cans](placeholder_image_2.png)
-*Early implementation testing vertical pick and place with two cans*
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/d6aa805e-a0fa-4dc1-b508-545ab4cd82d4" 
+       alt="Early pick and place testing with two cylindrical cans" width="60%">
+  <br>
+  <em>Early pick and place testing with two cylindrical cans</em>
+</p>
+
 
 ### Code Refactoring and Modularization
 
-Later, I refactored the code and organized into reusable modules that can be fitted together when needed, allowing for future improvements and for testing options other than MoveIt Task Constructor. The pick and place sequences are decoupled, and a task builder combines them. This design allows for sequential picking of multiple targets.
+Later, I refactored the code and organized into reusable modules that can be fitted together when needed, allowing for future improvements and for testing options other than MoveIt Task Constructor. The pick and place sequences are decoupled, and a task builder combines them. This design allows for better sequential picking of multiple targets.
 
-![Refactored modular architecture diagram](placeholder_image_3.png)
-*Modular architecture showing decoupled pick and place sequences*
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3c4ede01-6cb3-4faf-9313-fef9ef39118e" 
+       alt="Pick and Place on shelf" width="60%">
+  <br>
+  <em>Pick and Place on shelf</em>
+</p>
 
 ### Final Test Setup
 
 The final setup included placing 4 cans on a shelf directly in front of the robot. I have also added a fallback to retry the entire task for a single object based on the number specified through a params file.
 
-![Final setup with 4 cans arranged on shelf](placeholder_image_4.png)
-*Final test scenario with 4 cans being placed on shelf sequentially*
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/926921b2-081e-4639-95cd-04de7ab0d925" 
+       alt="Pick and Place on shelf" width="60%">
+  <br>
+  <em>Pick and Place on updated shelf</em>
+</p>
 
 ### Tested Configuration
 
@@ -177,6 +204,12 @@ colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release --parallel-workers 1
 - Reference: MoveIt controller configuration tutorial and [MoveIt2 issue #3017](https://github.com/moveit/moveit2/issues/3017)
 
 ### 4. Gripper Collision Errors
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/14be2bf0-21f5-4277-9ed3-e11498972964" 
+       alt="Waypoint in Collision" width="60%">
+  <br>
+  <em>Waypoint in Collision</em>
+</p>
 
 **Issue**: "Waypoint is in collision" when closing the gripper.
 
@@ -199,8 +232,16 @@ double closure_rad = max_joint_limit * ((max_opening - object_width) / max_openi
 - Ensured direction vectors are defined either in the link's local frame or world frame where needed after trial and error
 - Added grasp clearance slightly to avoid unintended collisions
 
-### 6. Orientation and IK Issues
-
+### 6. Orientation, IK and Offset Issues
+<table>
+<tr>
+<td><img src="https://github.com/user-attachments/assets/d183c11b-0577-44fd-b252-f055b9a1c111" alt="Offset Issue" width="75%"></td>
+<td><img src="https://github.com/user-attachments/assets/f89e2cbf-5a95-420f-8d7c-29598b03f79b" alt="Orientation Issue" width="100%"></td>
+</tr>
+<tr>
+<td colspan="2" align="center"><em>Orientation and Offset Issues</em></td>
+</tr>
+</table>
 **Issue**: Incorrect tool offsets and axis mapping caused IK to fail, which in turn broke downstream stages. This was the most painful part to debug as the stages keep failing but you cannot figure out the failing stage due to how MoveIt Task Constructor executes the plan and the limited feedback it provides.
 
 ![IK failure debugging in RViz](placeholder_image_5.png)
@@ -231,9 +272,8 @@ The final orientation offset did not obey the theoretical rule above and failed 
     move_group_capabilities = {"capabilities": "move_group/ExecuteTaskSolutionCapability"}
 ```
 - Verified execution path by manually triggering a task solution in RViz
-- **Lesson learned**: Always confirm controller/action namespaces match exactly; avoid leading `/` in controller names unless explicitly required. Poor Documentation
 
-**Additional note**: MTC issue #126 highlights the importance of `stage->setMonitoredStage(some_stage_ptr)`, which tells MTC: "Only generate solutions for this stage if the monitored stage has successful solutions."
+**Additional note**: MTC issue ([#126](https://github.com/moveit/moveit_task_constructor/issues/126#issuecomment-582384210)) highlights the importance of `stage->setMonitoredStage(some_stage_ptr)`, which tells MTC: "Only generate solutions for this stage if the monitored stage has successful solutions."
 
 ## MTC Pick-Place Stages Order
 
@@ -266,4 +306,83 @@ MTC Pick-Place Task Pipeline
 │   ├── forbid collision (object,scene)
 │   └── retreat
 └── return home
+```
+
+## Learnings
+
+- **Stage order matters**: Generators → Propagators → Connectors. I still am not completely certain about the exact order especially when it comes to collision stages. A lot of the stages had to be tested in trial and error to figure out their behaviors and due to the nature of MTC it was extremely hard to find the right order for the expected behavior.
+
+- **Treat grasp as a transform**: Don't aim the wrist frame at the object center. The offset value will vary for each object and the axis of variation is extremely important as it will be extremely difficult to debug and find out the correct one.
+
+- **Explicit collision windows**: `allowCollisions(hand, object)` only around close & attach; forbid before/after.
+
+- **Simplify the startup pose** of the robot else there will be issues with returning home stage.
+
+- **Introspection should always be on** and publish failed solutions so you can see why a stage died. Even then due to the poor logging in MTC, some failed stages are not shown. This is usually caused by some orientation mistakes. Hard to debug.
+
+- **Controller mapping is execution-time**: Stages don't care about the gripper or other joint controllers. `TrajectoryExecutionManager` is what calls the controllers for execution. The dummy gripper controller has to be explicitly mentioned in the params since `ros2_control` doesn't create an action server for it like it does for other controllers since this is not the same name as that in the controllers yaml for `ros2_control`. This instead acts like an adapter that can be used with any gripper and the gripper bridge node and its parameter file handles that.
+
+### Common Issues Encountered
+
+**Collision detection problems**:
+```
+Robot collides: attach object (0/11): simple_table colliding with small_cube
+Problem: Non-deterministic planning, collision detection race conditions
+```
+Collision issues like these show mistakes in offsets and stage order.
+
+**Unnecessary motions**: Robot doing unnecessary 360-degree rotations at base joints or wrist joints during some executions and taking long motions even with min cost path condition:
+```cpp
+task.setCostTerm(std::make_unique<moveit::task_constructor::cost::PathLength>());
+```
+
+**Asymmetric behavior**: There was a weird behavior from the robot where it was unable to pick up a can that was placed to its left which it successfully planned the task for a can at the same distance and level to its right. The reason for that is still unknown but I suspect for UR arms, going to y>0 vs y<0 often requires a different wrist roll / elbow configuration to reach the same TCP pose.
+
+## Limitations
+
+**Planning vs Execution Gap**: Stages do planning only. Execution happens later via MoveIt's capabilities. This makes it difficult to handle and detect changes in the environment in real time or get real time feedback. This could maybe be implemented in the future using fallbacks and/or could be handled by a behavior tree. But even then it is limited.
+
+**Non-determinism**: Same input, different output every time. From all my tests, one key observation was that a pick and place that works flawlessly once doesn't work the same way again
+
+**Execution monitoring gap**: Default `ExecuteTaskSolution` route doesn't give me robust collision monitoring with auto-replan during execution.
+
+**Backlog & resourcing**: Community-driven pace means bug backlog grows.
+
+**No Collision Detection During Execution**: MTC execution bypasses collision monitoring that `allowReplanning` relies on. Hence, we can't detect humans entering workspace or dynamic obstacles  
+
+**Constraints**: I tried implementing constraints like keeping the target's orientation straight when moving. But there was no documentation regarding this, and the exact implementations given in a demo example when followed gave me a new set of errors. On further introspection there seem to be some porting issues for constraints on ROS2 ([#619](https://github.com/moveit/moveit_task_constructor/issues/619), [#2143](https://github.com/moveit/moveit2/issues/2143)).
+
+**Poor Error Handling and Documentation** Each bug leads to rabbit hole ending in dead end. It was extremely time consuming and difficult to debug the real issues causing a particular behavior.
+
+**Limited to simulation testing**: My approach is limited just to testing in simulations. The planning times could be possibly better on a real robot with a dedicated CPU.
+
+**Joint limit errors**: 
+```
+"Command of at least one joint is out of limits (throttled log). %s with desired"
+```
+I got this error when running `gz sim` and the MoveIt MTC. I tried changing all possible values in controller yaml and modify the limits and allowing stalling still throws up, it doesn't affect the planning though.
+
+**Dynamic Detachable Joint Plugin**: When an object fails to get picked in MTC, this plugin also fails in Gazebo since we are incrementing the targets sequentially only. A feature to pass the specific target name/ID directly to the plugin can be added to maintain synchronization between MTC task execution and Gazebo attachment operations.
+
+## Future Work
+
+### Immediate Improvements
+
+1. **Refactor this demo** to a [cuTAMP](https://arxiv.org/pdf/2411.11833) ([website](https://cutamp.github.io/)) similar approach
+2. **Integrate Perception Pipeline** to dynamically pick targets during runtime based on what the robot sees.
+3. **MoveIt Servo** could be tested for tracking a target frame and to handle real time changes
+4. **BT.CPP or SMACC2** could be used for scheduling and making the higher level decisions
+5. **Test it intensively** with different gripper types and on the real robot
+
+### Key Requirements for Robust System
+
+- **Determinism**: Use optimization-based planners (TrajOpt) instead of sampling
+- **Real-time Reactivity**: MoveIt Servo for continuous collision scaling  
+- **Re-planning Triggers**: Stop and re-plan when collision scaling drops below threshold
+- **Vision Integration**: RGB-D tracking at high frequency for dynamic environments
+- **More testing** with boxes, different shapes, different environments, different arms and gripper types
+
+## Conclusion
+
+**MTC is a decent research and learning tool. It's not suited, as of now, for a reliable and robust execution in real time, nor is it a plug and play package.**
 
