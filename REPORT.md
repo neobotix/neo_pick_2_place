@@ -308,6 +308,38 @@ MTC Pick-Place Task Pipeline
 └── return home
 ```
 
+## Tests
+- Apart from all the above-mentioned tests, I specifically ran close to 50 runs of the task on the final setup. Sadly, there wasn't any common pattern except for the fact that the vertical orientation pick was successful on most attempts, but the horizontal one mostly failed. I attributed this to the difficulty in the place positions, and hence increased the place solutions but that changed nothing. Increasing the horizontal z offset in the params file did give a few successes but that too was random and I couldn't replicate it again. I have added some of the runs below.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/95609e0c-c72f-4766-aaa4-f2fe76a6ecb7" 
+       alt="All 4 tasks" width="60%">
+  <br>
+  <em>All 4 tasks succeed. But, the first task takes extremely long to plan and there seems to be an unnecessary rotation the base of the robot does for the third target. This also leads to a thought whether the sequential tasks depend on the previous task, since after the first task, the rest plan quickly</em>
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/59c845db-db3b-41c4-af0b-ec0405b1dd11" 
+       alt="1,2,4" width="60%">
+  <br>
+  <em>Here the third task fails. We can also note how the GZ Dynamic Detachable Joint Plugin fails, since it doesn't keep track of the failed tasks.</em>
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/895ef847-5364-46fd-a86e-838b00b299d6" 
+       alt="1,2,3" width="60%">
+  <br>
+  <em>Note how quickly tasks 1 2 and 3 plan and execute. But task 4, which was succesfull in the previous example fails here. This is the kind of extreme non-deterministic behaviour noticed</em>
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7ec990a5-ed8d-4431-be70-2d932d9b5d10" 
+       alt="1,2" width="60%">
+  <br>
+  <em>Here only task 1 and 2 execute. The robot then freezes for more than a minute and the remaining 2 tasks also fail subsequently</em>
+</p>
+
+
 ## Learnings
 
 - **Stage order matters**: Generators → Propagators → Connectors. I still am not completely certain about the exact order especially when it comes to collision stages. A lot of the stages had to be tested in trial and error to figure out their behaviors and due to the nature of MTC it was extremely hard to find the right order for the expected behavior.
