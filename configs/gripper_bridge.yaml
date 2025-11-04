@@ -1,0 +1,26 @@
+# This file configures the gripper bridge node for using grippers with MTC in both
+# simulation and real robot operation. The grippers can be controlled via ROS2 topics
+
+gripper_bridge:
+  ros__parameters:
+    # Topics
+    real_topic: /robotiq_2f_85_gripper_controller/gripper_cmd
+    dummy_topic: /dummy_gripper_controller/gripper_cmd
+
+    # Gazebo attach/detach
+    enable_gazebo_attach: true
+    attach_detach_service: /payload/attach_detach
+    attach_command: attach
+    detach_command: detach
+    default_gz_link_name: body
+
+    # Timeouts (keep just two)
+    service_timeout: 5.0     # used for attach/detach service calls (and initial waits)
+    action_timeout: 30.0     # used for action server wait + goal/result timeouts
+
+    # Gripper close rule (single knob)
+    close_threshold: 0.15
+
+    # Which task to start from
+    start_target_index: 0
+    

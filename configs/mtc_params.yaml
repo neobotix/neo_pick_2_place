@@ -1,0 +1,52 @@
+# This file defines MoveIt Task Constructor (MTC) parameters and 
+# robot-specific configuration for the pick and place node
+
+# Groups and frames configuration
+groups:
+  arm: ur_manipulator
+  hand: gripper
+  eef: endeffector
+
+frames:
+  hand: neo_gripper_mount_link  # IK frame
+  world: base_link              # RViz world
+  table: base_link              # collision objects parent
+
+# Group states from SRDF
+group_states:
+  ready: test_configuration
+  intermediate: test_configuration
+  gripper_open: open  # still keep SRDF pose for "fully open"
+
+# Gripper model parameters
+gripper:
+  max_opening: 0.085  # [m] jaw-to-jaw at full spread from specifications
+  joint_max: 0.77     # Slightly under the URDF limit for safety
+  joint_name: robotiq_85_left_knuckle_joint
+  clearance: 0.005    # default clearance
+
+# Speed scaling factors
+speed_scaling:
+  cartesian: 
+    velocity: 0.10
+    acceleration: 0.10 
+    step: 0.01
+  sampling: 
+    velocity: 0.3
+    acceleration: 0.3
+  interpolation:
+    velocity_home: 0.3
+    acceleration_home: 0.3
+
+# Grasp offsets
+grasp_offsets:
+  vertical_z_offset: 0.12    # offset for vertical grasps
+  horizontal_z_offset: 0.14  # offset for horizontal grasps
+
+# Task execution parameters
+task_execution:
+  max_retries: 5              # leave as 0 for no retries, default is 3
+  retry_delay_seconds: 2.0
+  planning_timeout: 15.0      # seconds to spend planning each attempt
+  planning_attempts: 2        # number of planning attempts per task
+  

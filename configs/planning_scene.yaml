@@ -1,0 +1,41 @@
+# This file defines static collision objects that will be added to the planning scene.
+# Supported primitive types: box, cylinder
+#
+# Each object requires:
+#   - id: unique identifier for the collision object
+#   - frame: reference frame (typically base_link)
+#   - primitive: type of geometric primitive (box or cylinder)
+#   - dimensions: size parameters [x, y, z] for box or [height, radius] for cylinder
+#   - pose: position and orientation {x, y, z, qw, qx, qy, qz}
+
+collision_objects:
+  # Main table surface
+  - id: simple_table
+    frame: base_link
+    primitive: box
+    dimensions: [0.8, 2.0, 0.7]  # x y z [m] - length, width, height
+    pose: { x: 0.8, y: 0.0, z: 0.35, qw: 1 }
+
+  # Bottom shelf surface
+  - id: simple_shelf_bottom
+    frame: base_link
+    primitive: box
+    dimensions: [0.3, 1.0, 0.04]  # x y z [m] - length, width, height
+    pose: { x: 1.2, y: 0.0, z: 0.8, qw: 1 }
+
+  # Top shelf surface
+  - id: simple_shelf_top
+    frame: base_link
+    primitive: box
+    dimensions: [0.3, 1.0, 0.04]  # x y z [m] - length, width, height
+    pose: { x: 1.2, y: 0.0, z: 1.25, qw: 1 }
+
+  # Shelf back wall
+  - id: simple_shelf_back
+    frame: base_link
+    primitive: box
+    dimensions: [0.02, 1.0, 0.8]  # x y z [m] - length, width, height
+    pose: { x: 1.35, y: 0.0, z: 1.1, qw: 1 }
+
+# TODO: Add filename parameter for real robot deployment
+#       This will allow loading different scene configurations based on robot setup 
